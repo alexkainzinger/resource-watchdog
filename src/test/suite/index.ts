@@ -1,6 +1,6 @@
 import path from 'path';
 import Mocha from 'mocha';
-import glob from 'glob';
+import { glob } from 'glob';
 
 export async function run(): Promise<void> {
 	// Create the mocha test
@@ -10,23 +10,19 @@ export async function run(): Promise<void> {
 	});
 
 	const testsRoot = path.resolve(__dirname, '..');
+	const files = await glob('**/**.test.js', { cwd: testsRoot });
 
-	try {
-		const files = await glob.glob('**/**.test.js', { cwd: testsRoot });
+	// Add files to the test suite
+	files.forEach(f => mocha.addFile(path.resolve(testsRoot, f)));
 
-		// Add files to the test suite
-		files.forEach(f => mocha.addFile(path.resolve(testsRoot, f)));
-
-		// Run the mocha test
+	// Run the mocha test and report failures back to the test runner
+	return new Promise((resolve, reject) => {
 		mocha.run(failures => {
 			if (failures > 0) {
-				Promise.reject(new Error(`${failures} tests failed.`));
+				reject(new Error(`${failures} tests failed.`));
 			} else {
-				Promise.resolve();
+				resolve();
 			}
 		});
-	} catch (err) {
-		console.error(err);
-		Promise.reject(err);
-	}
+	});
 }
