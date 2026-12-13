@@ -24,9 +24,9 @@ export class CpuTemperature extends AbstractResource {
       `${this.configKey}.unit`,
       "C"
     );
-    const cpuTemp = await cpuTemperature();
+    const { main } = await cpuTemperature();
 
-    let tempValue = cpuTemp.main;
+    let tempValue = main ?? 0;
     let tempUnit = "\u2103"; // °C
     if (unit === "F") {
       tempValue = this._celsiusToFahrenheit(tempValue);

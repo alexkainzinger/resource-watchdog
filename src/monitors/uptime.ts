@@ -8,7 +8,7 @@ export class Uptime extends AbstractResource {
   }
 
   protected async getDisplay() {
-    const { uptime } = time();
+    const uptime = (await time())?.uptime ?? 0;
     return `$(clock) ${this.formatTime(uptime)}`;
   }
 
