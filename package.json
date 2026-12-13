@@ -193,16 +193,15 @@
         "test": "node ./out/test/runTest.js"
     },
     "devDependencies": {
-        "@types/glob": "^9.0.0",
         "@types/mocha": "^10.0.7",
-        "@types/node": "24.10.1",
+        "@types/node": "22.20.8",
         "@types/vscode": "1.118.0",
-        "@typescript-eslint/eslint-plugin": "^8.1.0",
-        "@typescript-eslint/parser": "^8.1.0",
+        "@typescript-eslint/eslint-plugin": "^8.75.0",
+        "@typescript-eslint/parser": "^8.75.0",
         "@vscode/test-electron": "^3.1.0",
-        "eslint": "^10.3.0",
-        "glob": "^14.0.6",
-        "mocha": "^11.2.2",
+        "eslint": "^10.17.0",
+        "glob": "^15.0.3",
+        "mocha": "^12.0.3",
         "typescript": "^6.0.3"
     },
     "dependencies": {
