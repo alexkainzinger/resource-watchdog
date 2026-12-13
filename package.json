@@ -17,7 +17,7 @@
         "url": "https://github.com/alexkainzinger/resource-watchdog/issues"
     },
     "engines": {
-        "vscode": "^1.118.0"
+        "vscode": "^1.150.0"
     },
     "categories": [
         "Other"
@@ -194,8 +194,8 @@
     },
     "devDependencies": {
         "@types/mocha": "^10.0.7",
-        "@types/node": "22.20.8",
-        "@types/vscode": "1.118.0",
+        "@types/node": "24.19.5",
+        "@types/vscode": "1.150.0",
         "@typescript-eslint/eslint-plugin": "^8.75.0",
         "@typescript-eslint/parser": "^8.75.0",
         "@vscode/test-electron": "^3.1.0",
