@@ -1,7 +1,9 @@
-import { fsSize, Systeminformation } from "systeminformation";
+import { fsSize } from "systeminformation";
 import { WorkspaceConfiguration } from "vscode";
 import { DiskSpaceFormat } from "../constants";
 import { AbstractResource } from "./abstract-resource";
+
+type FsSizeData = Awaited<ReturnType<typeof fsSize>>[number];
 
 export class Disk extends AbstractResource {
   constructor(config: WorkspaceConfiguration) {
@@ -30,7 +32,7 @@ export class Disk extends AbstractResource {
     return `$(database) ${formattedDrives.join(", ")}`;
   }
 
-  private _getFormattedDiskSpace(fsSize: Systeminformation.FsSizeData) {
+  private _getFormattedDiskSpace(fsSize: FsSizeData) {
     const format = this.config.get<DiskSpaceFormat>(
       `${this.configKey}.format`,
       "PercentRemaining"
