@@ -4,9 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-- Upgrade systeminformation to v6
+## [3.0.0]
+- **Breaking:** Requires VS Code 1.150 or newer
+- **Breaking:** Upgrade systeminformation to v6
 - On Linux, CPU usage now includes time spent waiting on I/O (iowait)
+- Bump dependencies, notable: `glob` to 15, `mocha` to 12, `@vscode/test-electron` to 3
+- Fix test harness so failing tests fail the run and tests can launch current VS Code on macOS
 
 ## [2.0.1]
 - Bump dependencies (CVE-2026-44724)
